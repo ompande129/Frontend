@@ -1,0 +1,33 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cloud -->
+  <path
+    d="M13.5 33.5C8.8 33.5 6 30.3 6 26.6
+       C6 23 8.4 20.1 11.9 19.5
+       C13.1 16.3 16.1 14.2 19.7 14.2
+       C24.2 14.2 27.8 17.7 27.9 22
+       C31.1 22.4 33.5 25.1 33.5 28.2
+       C33.5 31.5 30.9 33.5 27.8 33.5H13.5Z"
+    fill="url(#cloudGrad)"
+  />
+
+  <!-- Circuit lines -->
+  <path d="M33.5 22H39M33.5 26H43M33.5 30H39"
+        stroke="#22D3EE"
+        stroke-width="2"
+        stroke-linecap="round"/>
+
+  <circle cx="41" cy="22" r="2" fill="#22D3EE"/>
+  <circle cx="45" cy="26" r="2" fill="#22D3EE"/>
+  <circle cx="41" cy="30" r="2" fill="#22D3EE"/>
+
+</svg>
