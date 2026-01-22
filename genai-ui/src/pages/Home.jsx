@@ -1,96 +1,108 @@
 import { Send, Paperclip, X } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
+  const navigate = useNavigate();
   const [prompt, setPrompt] = useState("");
   const [files, setFiles] = useState([]);
 
-  // Handle multiple file selection
   const handleFileChange = (e) => {
-    const selectedFiles = Array.from(e.target.files);
-    setFiles((prev) => [...prev, ...selectedFiles]);
+    setFiles(Array.from(e.target.files));
   };
 
-  // Remove a single file
   const removeFile = (index) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleGenerate = () => {
-    console.log("Prompt:", prompt);
-    console.log("Files:", files);
+    if (!prompt && files.length === 0) {
+      alert("Please enter a prompt or upload a file");
+      return;
+    }
+
+    navigate("/dataset-type", { state: { prompt, files } });
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-[calc(100vh-56px)] bg-gray-50">
-
-      {/* Heading */}
-      <h1 className="text-3xl font-semibold mb-6">
-        ✨ Where should we start?
+    <div
+      className="flex flex-col items-center justify-center
+                 h-[calc(100vh-56px)]
+                 bg-gray-50 dark:bg-gray-900 px-4"
+    >
+      <h1 className="text-3xl font-semibold mb-2
+                     text-gray-900 dark:text-gray-100">
+        Ask Gen-AI to generate a dataset
       </h1>
 
-      {/* Input Container */}
-      <div className="w-[640px] bg-white p-3 rounded-2xl shadow-lg
-                      flex items-center gap-3">
+      <p className="text-gray-500 dark:text-gray-300 mb-6">
+        Create synthetic text, tabular, or image datasets
+      </p>
 
-        {/* Text Prompt */}
+      {/* Input box */}
+      <div
+        className="w-full max-w-2xl
+                   bg-white dark:bg-gray-800
+                   p-3 rounded-2xl shadow-lg
+                   flex items-center gap-3"
+      >
         <input
-          type="text"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder="Ask Gen-AI to generate a dataset..."
-          className="flex-1 outline-none bg-transparent text-gray-700"
+          placeholder="Describe the dataset you want..."
+          className="flex-1 bg-transparent outline-none
+                     text-gray-900 dark:text-gray-100
+                     placeholder-gray-400"
         />
 
-        {/* File Upload (Multiple) */}
-        <label
-          className="cursor-pointer text-gray-500 hover:text-indigo-600"
-          title="Upload CSV or Excel files"
-        >
+        {/* File upload */}
+        <label className="cursor-pointer text-gray-500 hover:text-indigo-600">
           <Paperclip size={20} />
           <input
             type="file"
-            accept=".csv,.xlsx"
             multiple
-            onChange={handleFileChange}
+            accept=".csv,.xlsx"
             className="hidden"
+            onChange={handleFileChange}
           />
         </label>
 
-        {/* Generate Button */}
+        {/* Generate */}
         <button
           onClick={handleGenerate}
+          disabled={!prompt && files.length === 0}
           className="p-3 bg-indigo-600 text-white rounded-xl
-                     hover:bg-indigo-700 transition"
-          title="Generate dataset"
+                     hover:bg-indigo-700 transition
+                     disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send size={20} />
         </button>
-
       </div>
 
-      {/* Selected Files List */}
+      {/* Uploaded files */}
       {files.length > 0 && (
-        <div className="mt-4 w-[640px] bg-white rounded-xl shadow p-3">
-          <p className="text-sm text-gray-600 mb-2">
-            📂 Selected files
+        <div
+          className="mt-4 w-full max-w-2xl
+                     bg-white dark:bg-gray-800
+                     rounded-xl shadow p-4"
+        >
+          <p className="text-sm text-gray-500 dark:text-gray-300 mb-2">
+            Uploaded files
           </p>
 
           <div className="space-y-2">
-            {files.map((file, index) => (
+            {files.map((file, i) => (
               <div
-                key={index}
+                key={i}
                 className="flex items-center justify-between
-                           text-sm bg-gray-50 px-3 py-2 rounded-lg"
+                           bg-gray-50 dark:bg-gray-700
+                           px-3 py-2 rounded-lg"
               >
-                <span className="text-gray-700 truncate max-w-[520px]">
-                  {file.name}
-                </span>
+                <span className="truncate text-sm">{file.name}</span>
 
                 <button
-                  onClick={() => removeFile(index)}
+                  onClick={() => removeFile(i)}
                   className="text-red-500 hover:text-red-700"
-                  title="Remove file"
                 >
                   <X size={16} />
                 </button>
@@ -99,7 +111,6 @@ export default function Home() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
